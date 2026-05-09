@@ -1,24 +1,26 @@
 import Chat from "@/components/chat/Chat";
 import Grainient from "../../components/Gradient";
 
+export const metadata = {
+  title: "orthoVQA",
+  description: "A medical and context aware image question answering system",
+};
+
 export default function Home() {
   return (
     <main className="flex h-screen w-full flex-col items-center justify-center overflow-hidden">
       <nav className="absolute top-0 left-0 z-10 w-full px-6 py-4 ">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between rounded-full bg-white/20 px-5 py-3 backdrop-blur-xl border border-white/30">
           <div className="text-lg font-semibold tracking-wide text-white/90">
-            Chat App
-          </div>
-          <div className="flex items-center gap-4 text-lg font-medium text-white/80">
-            @Skill Issue
+            orthoVQA
           </div>
         </div>
       </nav>
       <div className=" absolute w-full h-full opacity-70">
         <Grainient
-          color1="#FF9FFC"
-          color2="#5227FF"
-          color3="#B19EEF"
+          color1="#121a82"
+          color2="#000000"
+          color3="#121a82"
           timeSpeed={0.25}
           colorBalance={0}
           warpStrength={1}
