@@ -1,7 +1,4 @@
-import { CONVERSATION_SKILLS } from "@/constants/CONVERSATION-SKILLS";
-import { RULES } from "@/constants/RULES";
 import { google } from "@ai-sdk/google";
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { withSupermemory } from "@supermemory/tools/ai-sdk";
 import { InferAgentUIMessage, stepCountIs, ToolLoopAgent } from "ai";
 
@@ -12,9 +9,9 @@ import { extractSignals } from "./signal-extractor";
 import { get_clinical_analysis } from "./tools/mental-health-tools";
 dotenv.config();
 
-const openrouter = createOpenRouter({
-  apiKey: process.env.OPENROUTER_API_KEY
-});
+// const openrouter = createOpenRouter({
+//   apiKey: process.env.OPENROUTER_API_KEY
+// });
 
 // the user profile is used to store the conversation history and other relevant information about the user. This allows the agent to provide more personalized responses based on the user's previous interactions.
 // should be unique for each user, e.g., a user ID or username. In this example, we use a fresh ID per session for demonstration purposes, but in a real application, you would want to use a persistent identifier for each user.
@@ -28,7 +25,9 @@ const agent = withSupermemory(
 
 export const Orchestrator = new ToolLoopAgent({
   model: agent,
-  instructions: RULES + "\n\n" + CONVERSATION_SKILLS,
+  // instructions: RULES + "\n\n" + CONVERSATION_SKILLS,
+  instructions:
+    "You are an educational AI demonstration tool. Your purpose is to describe anatomical structures found in medical imagery for computer-vision evaluation. Never provide medical advice, diagnoses, or treatment timelines. If asked for a diagnosis, state that you are a vision model demonstration.",
   tools: {
     extractSignals,
     get_clinical_analysis,

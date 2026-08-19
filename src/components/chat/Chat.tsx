@@ -4,9 +4,9 @@ import { MyAgentUIMessage } from "@/lib/agents/orchestrator";
 import { useChat } from "@ai-sdk/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import { IoArrowUpOutline } from "react-icons/io5";
 import { GoPaperclip } from "react-icons/go";
+import { IoArrowUpOutline } from "react-icons/io5";
+import ReactMarkdown from "react-markdown";
 
 
 type AttachedImage = {
@@ -25,11 +25,11 @@ export default function Chat() {
   const lastMessage = messages[messages.length - 1];
   const lastTextLength = lastMessage
     ? lastMessage.parts.reduce((total, part) => {
-        if (part.type === "text") {
-          return total + part.text.length;
-        }
-        return total;
-      }, 0)
+      if (part.type === "text") {
+        return total + part.text.length;
+      }
+      return total;
+    }, 0)
     : 0;
 
   useEffect(() => {
@@ -119,7 +119,7 @@ export default function Chat() {
       return;
     }
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages.length, lastMessage?.id, lastTextLength]);
+  }, [messages.length, lastMessage, lastMessage?.id, lastTextLength]);
 
   return (
     <div className="relative">
@@ -130,11 +130,10 @@ export default function Chat() {
             className={`mb-3 flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[75%] rounded-3xl px-4 py-3 shadow-sm ${
-                message.role === "user"
-                  ? "bg-linear-to-b from-neutral-900/60 to-neutral-900/90 text-white rounded-br-sm"
-                  : "bg-linear-0 from-neutral-100/60 to-neutral-100/80 text-neutral-900 rounded-4xl rounded-bl-sm"
-              }`}
+              className={`max-w-[75%] rounded-3xl px-4 py-3 shadow-sm ${message.role === "user"
+                ? "bg-linear-to-b from-neutral-900/60 to-neutral-900/90 text-white rounded-br-sm"
+                : "bg-linear-0 from-neutral-100/60 to-neutral-100/80 text-neutral-900 rounded-4xl rounded-bl-sm"
+                }`}
             >
               {message.role === "user" && (
                 <div className="text-xs uppercase tracking-wide opacity-70 mb-1">
