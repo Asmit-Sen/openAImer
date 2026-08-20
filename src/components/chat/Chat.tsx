@@ -5,8 +5,10 @@ import { useChat } from "@ai-sdk/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { GoPaperclip } from "react-icons/go";
+import { IoMdCloseCircle } from "react-icons/io";
 import { IoArrowUpOutline } from "react-icons/io5";
 import ReactMarkdown from "react-markdown";
+import { demoQuestions as questions } from "./demoQuestions";
 
 
 type AttachedImage = {
@@ -122,8 +124,9 @@ export default function Chat() {
   }, [messages.length, lastMessage, lastMessage?.id, lastTextLength]);
 
   return (
-    <div className="relative">
-      <div className="overflow-y-scroll h-screen pt-30 chat-scroll mask-[linear-gradient(to_bottom,black_0%,black_70%,transparent_100%)]">
+    <div className="relative flex flex-col h-full pb-10 justify-between">
+      {/* chats container */}
+      <div className="overflow-y-auto flex-1 pt-30 chat-scroll mask-[linear-gradient(to_bottom,black_0%,black_70%,transparent_100%)]">
         {messages.map((message) => (
           <div
             key={message.id}
@@ -153,7 +156,7 @@ export default function Chat() {
                   return (
                     <div
                       key={index}
-                      className="mb-3 overflow-hidden rounded-2xl border border-white/15 bg-black/10"
+                      className="mb-3 overflow-hidden w-50 h-50 rounded-2xl border border-white/15 bg-black/10"
                     >
                       <Image
                         src={part.url}
@@ -161,7 +164,7 @@ export default function Chat() {
                         width={640}
                         height={480}
                         unoptimized
-                        className="h-auto w-full object-cover"
+                        className="h-full w-full object-cover"
                       />
                     </div>
                   );
@@ -186,64 +189,80 @@ export default function Chat() {
         <div className="h-50" ref={endRef} />
       </div>
 
-      <form
-        className="flex justify-center items-center min-w-80 w-3/4 absolute bottom-10 left-1/2 -translate-x-1/2 bg-linear-to-b from-neutral-100/30 to-neutral-100/20 shadow-neutral-100/50 shadow-2xs rounded-[38px] p-5 gap-6 backdrop-blur-2xl"
-        onSubmit={handleSubmit}
-      >
-        <div className="flex flex-1 flex-col gap-3">
-          {attachedImages.length > 0 && (
-            <div className="flex flex-wrap gap-3">
-              {attachedImages.map((image) => (
-                <div
-                  key={image.id}
-                  className="group relative h-20 w-20 overflow-hidden rounded-2xl border border-white/20 bg-white/10"
-                >
-                  <Image
-                    src={image.previewUrl}
-                    alt={image.file.name}
-                    fill
-                    unoptimized
-                    className="object-cover"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveImage(image.id)}
-                    className="absolute right-1 top-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] uppercase tracking-wide text-white opacity-0 transition group-hover:opacity-100"
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-          <textarea
-            autoFocus
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Type a message..."
-            className=" outline-0 flex-1 rounded-lg p-2 overflow-y mb-5 decoration-0 resize-none textarea-scroll"
-          />
+      <div className="flex flex-col justify-center gap-3 w-full mt-4">
+        <div className="flex justify-center gap-3">
+          {/* list of demo questions */}
+          {questions.length > 0 && questions.map((question, index) => (
+            <div
+              key={index}
+              onClick={() => { setInput(question); }}
+              className="cursor-pointer rounded-sm border border-white/20 bg-white/20 px-2 py-1 text-xs font-light text-white transition hover:bg-white/30"
+            >
+              {question}
+            </div>))}
         </div>
-        <label className="cursor-pointer self-end rounded-full border border-white/20 bg-white/20 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/30">
-          <GoPaperclip size={"18"} />
-          <input
-            ref={imageInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleImageChange}
-            className="hidden"
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={input.trim().length === 0 && attachedImages.length === 0}
-          className="text-black p-3 bg-linear-to-b from-white/70 to-neutral-400 shadow-xs shadow-black/30 rounded-full self-end"
+
+        <form
+          className="flex justify-center items-center min-w-80 w-full bg-linear-to-b from-neutral-100/30 to-neutral-100/20 shadow-neutral-100/50 shadow-2xs rounded-[38px] p-5 gap-6 backdrop-blur-2xl"
+          onSubmit={handleSubmit}
         >
-          <IoArrowUpOutline size={"20"} />
-        </button>
-      </form>
+
+          {/* input bar */}
+          <div className="flex flex-1 flex-col gap-3">
+            {attachedImages.length > 0 && (
+              <div className="flex flex-wrap gap-3">
+                {attachedImages.map((image) => (
+                  <div
+                    key={image.id}
+                    className="group relative h-15 w-15 overflow-hidden rounded-xl border border-white/20 bg-white/10"
+                  >
+                    <Image
+                      src={image.previewUrl}
+                      alt={image.file.name}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveImage(image.id)}
+                      className="absolute right-1 top-1 opacity-0 transition group-hover:opacity-100 "
+                    >
+                      <IoMdCloseCircle color="white" size={20} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            <textarea
+              autoFocus
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Type a message..."
+              className=" outline-0 flex-1 rounded-lg p-2 overflow-y mb-5 decoration-0 resize-none textarea-scroll"
+            />
+          </div>
+          <label className="cursor-pointer self-end rounded-full border border-white/20 bg-white/20 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/30">
+            <GoPaperclip size={"18"} />
+            <input
+              ref={imageInputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleImageChange}
+              className="hidden"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={input.trim().length === 0 && attachedImages.length === 0}
+            className="text-black p-3 bg-linear-to-b from-white/70 to-neutral-400 shadow-xs shadow-black/30 rounded-full self-end"
+          >
+            <IoArrowUpOutline size={"20"} />
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
